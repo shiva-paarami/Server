@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GALA PRECISION ENGINEERING LTD</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Cyberpunk Grid Background */
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            perspective: 1000px;
+            z-index: -1;
+        }
+
+        /* Animated Glowing Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .orb-1 {
+            width: 300px;
+            height: 300px;
+            background: rgba(106, 17, 203, 0.6);
+            top: 10%;
+            left: 10%;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .orb-2 {
+            width: 250px;
+            height: 250px;
+            background: rgba(37, 117, 252, 0.6);
+            bottom: 15%;
+            right: 15%;
+            animation: float 18s ease-in-out infinite reverse;
+        }
+
+        .orb-3 {
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 126, 95, 0.6);
+            top: 50%;
+            left: 80%;
+            animation: float 12s ease-in-out infinite;
+        }
+
+        /* Animated Connection Lines */
+        .connections {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .connection {
+            position: absolute;
+            background: linear-gradient(to right,
+                    rgba(0, 255, 255, 0.5),
+                    rgba(106, 17, 203, 0.5),
+                    rgba(37, 117, 252, 0.5));
+            height: 1px;
+            transform-origin: 0 50%;
+            animation: connect 8s linear infinite;
+        }
+
+        .container {
+            background: rgba(15, 12, 41, 0.8);
+            border-radius: 16px;
+            box-shadow: 0 0 50px rgba(106, 17, 203, 0.5),
+                0 0 100px rgba(37, 117, 252, 0.3) inset;
+            padding: 40px;
+            margin: 12px 0px;
+            width: 100%;
+            max-width: 550px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: absolute;
+            overflow: hidden;
+        }
+
+        /* Cyberpunk Glow Border Effect */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, #6a11cb, #2575fc, #6a11cb);
+            animation: border-glow 3s linear infinite;
+        }
+
+        /* Logo Styling */
+        .logo-container {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .logo {
+            /* width: 80px;
+            height: 80px; */
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            /* border-radius: 50%; */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            box-shadow: 0 0 20px rgba(106, 17, 203, 0.7);
+            animation: pulse 2s infinite alternate;
+        }
+
+        .logo i {
+            font-size: 36px;
+            color: white;
+        }
+
+        .company-name {
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(106, 17, 203, 0.8);
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 30px;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #6a11cb, #2575fc, transparent);
+        }
+
+        .project-link {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(to right, rgba(106, 17, 203, 0.7) 0%, rgba(37, 117, 252, 0.7) 100%);
+            color: white;
+            padding: 18px 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(106, 17, 203, 0.3),
+                0 0 10px rgba(37, 117, 252, 0.3) inset;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .project-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .project-link:hover::before {
+            left: 100%;
+        }
+
+        .project-link:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(106, 17, 203, 0.5),
+                0 0 15px rgba(37, 117, 252, 0.5) inset;
+        }
+
+        .project-link:nth-child(2) {
+            background: linear-gradient(to right, rgba(255, 126, 95, 0.7) 0%, rgba(254, 180, 123, 0.7) 100%);
+            box-shadow: 0 4px 15px rgba(255, 126, 95, 0.3),
+                0 0 10px rgba(254, 180, 123, 0.3) inset;
+        }
+
+        .project-link:nth-child(2):hover {
+            box-shadow: 0 8px 25px rgba(255, 126, 95, 0.5),
+                0 0 15px rgba(254, 180, 123, 0.5) inset;
+        }
+
+        .icon {
+            margin-right: 15px;
+            font-size: 20px;
+            text-shadow: 0 0 8px currentColor;
+        }
+
+        .link-text {
+            flex-grow: 1;
+            text-align: left;
+        }
+
+        .new-tab-icon {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .note {
+            margin-top: 25px;
+            color: #aaa;
+            font-size: 14px;
+            padding: 12px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            border-left: 4px solid #6a11cb;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Copyright Styling */
+        .copyright {
+            margin-top: 30px;
+            color: #aaa;
+            font-size: 12px;
+            text-align: center;
+            padding: 10px;
+            opacity: 0.8;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float-particle 15s infinite linear;
+        }
+
+        /* Animations */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(30px, -30px) scale(1.05);
+            }
+
+            50% {
+                transform: translate(0, 20px) scale(1);
+            }
+
+            75% {
+                transform: translate(-30px, -10px) scale(1.05);
+            }
+        }
+
+        @keyframes border-glow {
+            0% {
+                opacity: 0.7;
+                box-shadow: 0 0 10px rgba(106, 17, 203, 0.7);
+            }
+
+            50% {
+                opacity: 1;
+                box-shadow: 0 0 20px rgba(37, 117, 252, 0.9);
+            }
+
+            100% {
+                opacity: 0.7;
+                box-shadow: 0 0 10px rgba(106, 17, 203, 0.7);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 20px rgba(106, 17, 203, 0.7);
+            }
+
+            100% {
+                box-shadow: 0 0 40px rgba(37, 117, 252, 0.9),
+                    0 0 60px rgba(37, 117, 252, 0.6);
+            }
+        }
+
+        @keyframes connect {
+            0% {
+                transform: scaleX(0) translateX(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: scaleX(1) translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            .project-link {
+                padding: 14px 18px;
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .logo i {
+                font-size: 28px;
+            }
+
+            .company-name {
+                font-size: 20px;
+            }
+
+            .copyright {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="cyber-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="connections" id="connections"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <!-- Company Logo -->
+        <div class="logo-container">
+            <div class="logo">
+                <!-- <i class="fas fa-microchip"><img src="Gala.jpeg" alt=""></i> Replace with your logo -->
+                <img src="Gala.png" alt="">
+            </div>
+            <div class="company-name">Gala Precision Engineering Ltd</div>
+        </div>
+
+        <h1>Projects</h1>
+
+        <a href="Visitor Management System/index.html" target="_blank" class="project-link">
+            <span class="icon">🚀</span>
+            <span class="link-text">Visitor Management System (VMS)</span>
+            <span class="new-tab-icon"><i class="fas fa-external-link-alt"></i></span>
+        </a>
+
+        <a href="GateEntryApplication_11_09_2025/frontend/dist/index.html" target="_blank" class="project-link">
+            <span class="icon">🎨</span>
+            <span class="link-text">GateEntry Management System</span>
+            <span class="new-tab-icon"><i class="fas fa-external-link-alt"></i></span>
+        </a>
+
+        <p class="note">
+            <i class="fas fa-info-circle"></i> Projects will open in a new tab
+        </p>
+
+        <!-- Copyright Information -->
+        <div class="copyright">
+            &copy;Gala Precision Engineering Ltd. Developed by Rohit and Milind.
+        </div>
+    </div>
+
+    <script>
+        // Create connection lines
+        const connectionsContainer = document.getElementById('connections');
+        for (let i = 0; i < 12; i++) {
+            const connection = document.createElement('div');
+            connection.classList.add('connection');
+
+            // Random properties for each connection
+            const width = Math.random() * 200 + 100;
+            const top = Math.random() * 100;
+            const left = Math.random() * 100 - 20;
+            const rotation = Math.random() * 360;
+            const delay = Math.random() * 8;
+
+            connection.style.width = `${width}px`;
+            connection.style.top = `${top}%`;
+            connection.style.left = `${left}%`;
+            connection.style.transform = `rotate(${rotation}deg)`;
+            connection.style.animationDelay = `-${delay}s`;
+
+            connectionsContainer.appendChild(connection);
+        }
+
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+
+            // Random properties for each particle
+            const size = Math.random() * 4 + 1;
+            const left = Math.random() * 100;
+            const delay = Math.random() * 15;
+            const duration = Math.random() * 10 + 15;
+
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${left}%`;
+            particle.style.animationDelay = `${delay}s`;
+            particle.style.animationDuration = `${duration}s`;
+
+            particlesContainer.appendChild(particle);
+        }
+
+        // Add interactive effects to project links
+        const projectLinks = document.querySelectorAll('.project-link');
+        projectLinks.forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                link.style.zIndex = '10';
+            });
+
+            link.addEventListener('mouseleave', () => {
+                link.style.zIndex = '1';
+            });
+        });
+    </script>
+</body>
+
+</html>

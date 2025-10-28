@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visitor Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+    <!-- Add these inside your body tag -->
+    <div class="cyber-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="connections" id="connections"></div>
+    <div class="particles" id="particles"></div>
+    <div class="container">
+        <header>
+            <h1>Visitor Management System</h1>
+            <div id="user-info" class="hidden">
+                <span id="username"></span>
+                <button id="logout-btn">Logout</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Login Section -->
+
+            <!-- Login Section -->
+            <section id="login-section" class="card">
+                <div class="login-container">
+                    <div class="login-form">
+                        <div class="login-logo">
+                            <h2>Visitor Management System</h2>
+                        </div>
+
+                        <form id="login-form" class="form">
+                            <span class="login-form-title">Security/Admin Login</span>
+
+                            <div class="input-group">
+                                <span class="symbol-input">
+                                    <i class="fa fa-building"></i>
+                                </span>
+                                <input class="input-field" type="text" id="gate" placeholder="Gate Number" required>
+                                <span class="focus-input"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <span class="symbol-input">
+                                    <i class="fa fa-user"></i>
+                                </span>
+                                <input class="input-field" type="text" id="login-username" placeholder="Username"
+                                    required>
+                                <span class="focus-input"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <span class="symbol-input">
+                                    <i class="fa fa-lock"></i>
+                                </span>
+                                <input class="input-field" type="password" id="password" placeholder="Password"
+                                    required>
+                                <span class="focus-input"></span>
+                            </div>
+
+                            <div class="form-actions">
+                                <button class="login-button" type="submit">
+                                    Login
+                                    <i class="fa fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="login-image">
+                        <div class="image-overlay">
+                            <h2>Gala Pricision Engineering LTD</h2>
+                        </div>
+                        <div class="image-content">
+                            <img src="Gala.png" alt="">
+
+                            <!-- <h3>Secure Visitor Management</h3>
+                <p>Efficiently manage visitor access with our advanced security system</p> -->
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+            <!-- <section id="login-section" class="card">
+                <h2>Security Login</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="gate">Gate Number</label>
+                        <input type="text" id="gate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="login-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit">Login</button>
+                </form>
+            </section> -->
+
+            <!-- OTP Verification Section -->
+            <section id="otp-section" class="card hidden">
+                <h2>OTP Verification</h2>
+                <p>An OTP has been sent to the visitor's mobile number</p>
+                <form id="otp-form">
+                    <div class="form-group">
+                        <label for="otp">Enter OTP</label>
+                        <input type="text" id="otp" maxlength="6" required>
+                    </div>
+                    <button type="submit">Verify OTP</button>
+                </form>
+                <p id="otp-timer">Time remaining: <span id="timer">05:00</span></p>
+            </section>
+
+            <!-- Visitor Form Section -->
+
+            <!-- Visitor Form Section -->
+            <!-- Visitor Form Section -->
+            <section id="visitor-form-section" class="card hidden">
+                <div class="visitor-form-container">
+                    <!-- Left Side - Form -->
+                    <div class="visitor-form-content">
+                        <div class="form-header">
+                            <div class="form-logo">
+                                <div class="logo-icon">
+                                    <i class="fa fa-id-card"></i>
+                                </div>
+                                <h2>Visitor Registration</h2>
+                            </div>
+                            <p>Register new visitors with our secure system</p>
+                        </div>
+
+                        <form id="visitor-form" class="visitor-form">
+                            <!-- Mobile & OTP Section -->
+                            <div class="form-section">
+                                <h3><i class="fa fa-mobile"></i> Mobile Verification</h3>
+                                <div class="input-row">
+                                    <div class="input-group" style="flex: 2;">
+                                        <div class="input-with-icon">
+                                            <i class="fa fa-phone"></i>
+                                            <input type="tel" id="visitor-mobile"
+                                                placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}" required>
+                                        </div>
+                                    </div>
+                                    <button type="button" id="send-otp-btn" class="otp-btn">
+                                        <i class="fa fa-paper-plane"></i> Send OTP
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Visitor Details Section -->
+                            <div id="new-visitor-fields">
+                                <div class="form-section">
+                                    <h3><i class="fa fa-user"></i> Personal Information</h3>
+
+                                    <div class="input-row">
+                                        <div class="input-group">
+                                            <div class="input-with-icon">
+                                                <i class="fa fa-user-circle"></i>
+                                                <input type="text" id="name" placeholder="Full Name" required>
+                                            </div>
+                                        </div>
+                                        <div class="input-group">
+                                            <div class="input-with-icon">
+                                                <i class="fa fa-building"></i>
+                                                <input type="text" id="organization" placeholder="Organization/Company"
+                                                    required>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="input-row">
+                                        <div class="input-group">
+                                            <div class="input-with-icon">
+                                                <i class="fa fa-id-card"></i>
+                                                <select id="id-type">
+                                                    <option value="">ID Type (Optional)</option>
+                                                    <option value="aadhar">Aadhar Card</option>
+                                                    <option value="pan">PAN Card</option>
+                                                    <option value="dl">Driver License</option>
+                                                    <option value="passport">Passport</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="input-group">
+                                            <div class="input-with-icon">
+                                                <i class="fa fa-hashtag"></i>
+                                                <input type="text" id="id-number" placeholder="ID Number">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Photo Capture Section -->
+                                <div class="form-section">
+                                    <h3><i class="fa fa-camera"></i> Photo Capture</h3>
+                                    <div class="photo-section">
+                                        <div id="camera-preview" class="hidden">
+                                            <video id="video" autoplay playsinline></video>
+                                            <div class="camera-overlay">
+                                                <div class="focus-circle"></div>
+                                            </div>
+                                        </div>
+
+                                        <div id="photo-preview" class="hidden">
+                                            <img id="captured-photo" alt="Captured photo">
+                                            <div class="photo-actions">
+                                                <button type="button" id="retake-photo" class="action-btn small">
+                                                    <i class="fa fa-refresh"></i> Retake
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <div id="capture-controls">
+                                            <button type="button" id="start-camera" class="action-btn">
+                                                <i class="fa fa-camera"></i> Start Camera
+                                            </button>
+                                            <button type="button" id="capture-photo" class="action-btn primary hidden">
+                                                <i class="fa fa-camera"></i> Capture Photo
+                                            </button>
+                                        </div>
+                                        <input type="hidden" id="photo-data" name="photoData">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Visit Details Section -->
+                            <div class="form-section">
+                                <h3><i class="fa fa-calendar"></i> Visit Details</h3>
+
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <div class="input-with-icon">
+                                            <i class="fa fa-user-tie"></i>
+                                            <select id="host" required>
+                                                <option value="">Select Host Person</option>
+                                                <!-- Hosts will be populated dynamically -->
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <div class="input-with-icon">
+                                            <i class="fa fa-bullseye"></i>
+                                            <select id="purpose" required>
+                                                <option value="">Purpose of Visit</option>
+                                                <option value="meeting">Business Meeting</option>
+                                                <option value="delivery">Delivery</option>
+                                                <option value="interview">Interview</option>
+                                                <option value="maintenance">Maintenance</option>
+                                                <option value="personal">Personal Meeting</option>
+                                                <option value="other">Other</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="purpose-other-container" class="hidden">
+                                    <div class="input-with-icon">
+                                        <i class="fa fa-pencil"></i>
+                                        <input type="text" id="purpose-other" placeholder="Please specify purpose">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Additional Information -->
+                            <div class="form-section">
+                                <h3><i class="fa fa-info-circle"></i> Additional Information</h3>
+
+                                <div class="input-group">
+                                    <label class="input-label">
+                                        <i class="fa fa-laptop"></i> Items/Gadgets (Press Enter to add each item)
+                                    </label>
+                                    <div id="gadgets-container" class="chips-container"></div>
+                                    <div class="input-with-icon">
+                                        <i class="fa fa-plus"></i>
+                                        <input type="text" id="gadget-input" placeholder="Add item and press Enter">
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <div class="input-with-icon">
+                                        <i class="fa fa-car"></i>
+                                        <input type="text" id="vehicle" placeholder="Vehicle Number (Optional)">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="form-actions">
+                                <button type="submit" class="submit-btn">
+                                    <i class="fa fa-check-circle"></i>
+                                    Register Visitor & Print Badge
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Right Side - Preview -->
+                    <!-- <div class="visitor-preview">
+                        <div class="preview-header">
+                            <h3>Visitor Badge Preview</h3>
+                            <div class="badge-design">
+                                <div class="badge-shape">
+                                    <div class="badge-header">
+                                        <h4>VISITOR</h4>
+                                        <div class="company-logo">GPE</div>
+                                    </div>
+                                    <div class="badge-content">
+                                        <div class="photo-placeholder">
+                                            <i class="fa fa-camera"></i>
+                                        </div>
+                                        <div class visitor-details>
+                                            <div class="detail-row">
+                                                <span class="label">NAME:</span>
+                                                <span class="value" id="preview-name">-</span>
+                                            </div>
+                                            <div class="detail-row">
+                                                <span class="label">ORG:</span>
+                                                <span class="value" id="preview-org">-</span>
+                                            </div>
+                                            <div class="detail-row">
+                                                <span class="label">HOST:</span>
+                                                <span class="value" id="preview-host">-</span>
+                                            </div>
+                                            <div class="detail-row">
+                                                <span class="label">PURPOSE:</span>
+                                                <span class="value" id="preview-purpose">-</span>
+                                            </div>
+                                            <div class="detail-row">
+                                                <span class="label">TIME IN:</span>
+                                                <span class="value" id="preview-time">-</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="badge-footer">
+                                        <div class="barcode"></div>
+                                        <div class="visit-id">VIS-XXXXXX</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                </div>
+            </section>
+
+            <!-- Badge Preview Section -->
+            <section id="badge-section" class="card hidden">
+                <h2>Visitor Badge</h2>
+                <div id="badge">
+                    <div class="badge-header">
+                        <h3>VISITOR PASS</h3>
+                    </div>
+                    <div class="badge-content">
+                        <div id="badge-photo"></div>
+                        <div class="badge-details">
+                            <p><strong>Name:</strong> <span id="badge-name"></span></p>
+                            <p><strong>Organization:</strong> <span id="badge-org"></span></p>
+                            <p><strong>Host:</strong> <span id="badge-host"></span></p>
+                            <p><strong>Purpose:</strong> <span id="badge-purpose"></span></p>
+                            <p><strong>Time In:</strong> <span id="badge-timein"></span></p>
+                            <p><strong>Valid Until:</strong> <span id="badge-validuntil"></span></p>
+                        </div>
+                    </div>
+                    <div class="badge-footer">
+                        <div id="badge-qr"></div>
+                        <p>Visit ID: <span id="badge-visitid"></span></p>
+                    </div>
+                </div>
+                <button id="print-badge">Print Badge</button>
+                <button id="new-visitor">New Visitor</button>
+            </section>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="card hidden">
+                <h2>Gate Dashboard</h2>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <h3>Current IN</h3>
+                        <span id="current-in-count">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Today's Total</h3>
+                        <span id="today-total-count">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Exits Due</h3>
+                        <span id="exits-due-count">0</span>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="in">IN</button>
+                    <button class="tab-btn" data-tab="out">OUT</button>
+                    <button class="tab-btn" data-tab="all">All Today</button>
+                </div>
+
+                <div class="tab-content">
+                    <div id="in-tab" class="tab-pane active">
+                        <table id="in-visits-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Host</th>
+                                    <th>Time In</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Will be populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="out-tab" class="tab-pane">
+                        <table id="out-visits-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Host</th>
+                                    <th>Time In</th>
+                                    <th>Time Out</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Will be populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="all-tab" class="tab-pane">
+                        <table id="all-visits-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Host</th>
+                                    <th>Time In</th>
+                                    <th>Time Out</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Will be populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="exit-actions">
+                    <h3>Mark Exit</h3>
+                    <div class="exit-options">
+                        <div class="exit-option">
+                            <label for="security-exit-search">Search by Mobile, Name or Visit ID:</label>
+                            <div class="search-input-group">
+                                <input type="text" id="security-exit-search"
+                                    placeholder="Enter mobile, name or visit ID...">
+                                <button id="security-search-exit">Search</button>
+                            </div>
+                        </div>
+                        <div class="exit-option">
+                            <label for="security-qr-scanner">Scan QR Code:</label>
+                            <div class="search-input-group">
+                                <input type="text" id="security-qr-scanner"
+                                    placeholder="Scan QR code or enter Visit ID">
+                                <button id="security-scan-exit">Mark Exit</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="security-exit-results" class="exit-results"></div>
+                </div>
+            </section>
+
+            <!-- Admin Section -->
+            <section id="admin-section" class="card hidden">
+                <h2>Admin Dashboard</h2>
+
+                <div class="admin-container">
+                    <div class="sidebar">
+                        <h3>Admin Panel</h3>
+                        <ul>
+                            <li><a href="#" class="admin-nav active" data-section="dashboard">Dashboard</a></li>
+                            <li><a href="#" class="admin-nav" data-section="visits">All Visits</a></li>
+                            <li><a href="#" class="admin-nav" data-section="hosts">Manage Hosts</a></li>
+                            <li><a href="#" class="admin-nav" data-section="users">Manage Users</a></li>
+                            <li><a href="#" class="admin-nav" data-section="reports">Reports</a></li>
+                            <!-- <li><a href="#" class="admin-nav" data-section="admin-exit">Mark Exit</a></li> -->
+                            <li><a href="#" class="admin-nav" data-section="exit">Mark Exit</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="admin-content">
+                        <!-- Dashboard Section -->
+                        <div id="admin-dashboard" class="admin-section active">
+                            <h3>Overview</h3>
+                            <div class="dashboard-stats">
+                                <div class="stat-card">
+                                    <h4>Today's Visitors</h4>
+                                    <span id="admin-today-count">0</span>
+                                </div>
+                                <div class="stat-card">
+                                    <h4>Current Visitors</h4>
+                                    <span id="admin-current-count">0</span>
+                                </div>
+                                <div class="stat-card">
+                                    <h4>Total Hosts</h4>
+                                    <span id="admin-hosts-count">0</span>
+                                </div>
+                                <div class="stat-card">
+                                    <h4>Total Users</h4>
+                                    <span id="admin-users-count">0</span>
+                                </div>
+                            </div>
+
+                            <h3>Recent Visits</h3>
+                            <div class="table-container">
+                                <table id="admin-recent-visits-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Organization</th>
+                                            <th>Host</th>
+                                            <th>Time In</th>
+                                            <th>Time Out</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Will be populated dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- All Visits Section -->
+                        <div id="admin-visits" class="admin-section">
+                            <h3>All Visitor Entries</h3>
+                            <div class="filter-options">
+                                <div class="filter-group">
+                                    <label for="visit-date-filter">Date:</label>
+                                    <input type="date" id="visit-date-filter">
+                                </div>
+                                <div class="filter-group">
+                                    <label for="visit-gate-filter">Gate:</label>
+                                    <select id="visit-gate-filter">
+                                        <option value="">All Gates</option>
+                                        <option value="Gate A">Gate A</option>
+                                        <option value="Gate B">Gate B</option>
+                                        <option value="Gate C">Gate C</option>
+                                    </select>
+                                </div>
+                                <div class="filter-group">
+                                    <label for="visit-status-filter">Status:</label>
+                                    <select id="visit-status-filter">
+                                        <option value="">All</option>
+                                        <option value="in">In</option>
+                                        <option value="out">Out</option>
+                                    </select>
+                                </div>
+                                <div class="filter-group">
+                                    <label for="admin-visits-search">Search:</label>
+                                    <input type="text" id="admin-visits-search"
+                                        placeholder="Enter mobile, name or visit ID...">
+                                </div>
+                                <button id="admin-apply-filters">Apply Filters</button>
+                                <button id="export-visits" class="export-btn">Export CSV</button>
+                            </div>
+
+                            <div class="table-container">
+                                <table id="admin-all-visits-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Visit ID</th>
+                                            <th>Name</th>
+                                            <th>Mobile</th>
+                                            <th>Organization</th>
+                                            <th>Host</th>
+                                            <th>Purpose</th>
+                                            <th>Gate</th>
+                                            <th>Time In</th>
+                                            <th>Time Out</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Will be populated dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="pagination" id="visits-pagination">
+                                <!-- Pagination will be added here -->
+                            </div>
+                        </div>
+
+                        <!-- Hosts Management Section -->
+                        <div id="admin-hosts" class="admin-section">
+                            <h3>Manage Hosts</h3>
+                            <button id="add-host-btn" class="action-btn">Add New Host</button>
+
+                            <div class="table-container">
+                                <table id="hosts-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Department</th>
+                                            <th>Email</th>
+                                            <th>Phone</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Will be populated dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Users Management Section -->
+                        <div id="admin-users" class="admin-section">
+                            <h3>Manage Users</h3>
+                            <button id="add-user-btn" class="action-btn">Add New User</button>
+
+                            <div class="table-container">
+                                <table id="users-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Username</th>
+                                            <th>Role</th>
+                                            <th>Gate</th>
+                                            <th>Created At</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Will be populated dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Reports Section -->
+                        <div id="admin-reports" class="admin-section">
+                            <h3>Reports</h3>
+                            <div class="report-filters">
+                                <div class="filter-group">
+                                    <label for="report-start-date">Start Date:</label>
+                                    <input type="date" id="report-start-date">
+                                </div>
+                                <div class="filter-group">
+                                    <label for="report-end-date">End Date:</label>
+                                    <input type="date" id="report-end-date">
+                                </div>
+                                <div class="filter-group">
+                                    <label for="report-gate">Gate:</label>
+                                    <select id="report-gate">
+                                        <option value="">All Gates</option>
+                                        <option value="Gate A">Gate A</option>
+                                        <option value="Gate B">Gate B</option>
+                                        <option value="Gate B">Gate C</option>
+                                    </select>
+                                </div>
+                                <button id="generate-report">Generate Report</button>
+                                <button id="export-report" class="export-btn">Export Report</button>
+                            </div>
+
+                            <div class="table-container">
+                                <table id="report-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Total Visitors</th>
+                                            <th>Current Visitors</th>
+                                            <th>Avg. Visit Duration</th>
+                                            <th>Most Frequent Host</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Will be populated dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Admin Exit Section -->
+                        <div id="admin-exit" class="admin-section">
+                            <h3>Mark Visitor Exit</h3>
+                            <div class="exit-actions">
+                                <div class="exit-options">
+                                    <div class="exit-option">
+                                        <label for="admin-exit-search-input">Search by Mobile, Name or Visit ID:</label>
+                                        <div class="search-input-group">
+                                            <input type="text" id="admin-exit-search-input"
+                                                placeholder="Enter mobile, name or visit ID...">
+                                            <button id="admin-search-exit">Search</button>
+                                        </div>
+                                    </div>
+                                    <div class="exit-option">
+                                        <label for="admin-qr-scanner-input">Scan QR Code:</label>
+                                        <div class="search-input-group">
+                                            <input type="text" id="admin-qr-scanner-input"
+                                                placeholder="Scan QR code or enter Visit ID">
+                                            <button id="admin-scan-exit">Mark Exit</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="admin-exit-results" class="exit-results"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <canvas id="canvas" class="hidden"></canvas>
+    <script src="js/auth.js"></script>
+    <script src="js/visitor.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>
